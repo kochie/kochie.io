@@ -21,7 +21,7 @@ export function Footer() {
           <a href="https://blog.kochie.io" className="hover:text-(--color-signal)">Writing ↗</a>
           <a href="https://me.kochie.io#talks" className="hover:text-(--color-signal)">Talks ↗</a>
           <Link href="/about" className="hover:text-(--color-signal)">About</Link>
-          <a href="/feed.xml" className="hover:text-(--color-signal)">RSS</a>
+          <a href="https://blog.kochie.io/feed/rss.xml" className="hover:text-(--color-signal)">RSS ↗</a>
           <a href="https://github.com/kochie" className="hover:text-(--color-signal)">GitHub ↗</a>
         </nav>
       </div>

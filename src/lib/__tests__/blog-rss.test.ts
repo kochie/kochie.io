@@ -28,4 +28,18 @@ describe("parseBlogRss", () => {
     expect(items[0].category).toBe("Contrarian");
     expect(items[0].blurb).toContain("repeating");
   });
+
+  it("strips CDATA wrappers from title and description", () => {
+    const cdataXml = `<?xml version="1.0"?><rss><channel><item>
+      <title><![CDATA[Never, Ever Make Recursive Lambda Calls]]></title>
+      <link>https://blog.kochie.io/articles/13</link>
+      <description><![CDATA[A short summary.]]></description>
+      <category><![CDATA[Cloud]]></category>
+      <pubDate>Sun, 27 Apr 2026 10:00:00 +1000</pubDate>
+    </item></channel></rss>`;
+    const [item] = parseBlogRss(cdataXml);
+    expect(item.title).toBe("Never, Ever Make Recursive Lambda Calls");
+    expect(item.blurb).toBe("A short summary.");
+    expect(item.category).toBe("Cloud");
+  });
 });

@@ -6,13 +6,19 @@ export type BlogItem = {
   publishedAt: Date;
 };
 
-const BLOG_RSS_URL = "https://blog.kochie.io/rss.xml";
+const BLOG_RSS_URL = "https://blog.kochie.io/feed/rss.xml";
+
+/** Strip a single surrounding <![CDATA[ ... ]]> wrapper if present. */
+function unwrapCdata(s: string): string {
+  const m = s.match(/^\s*<!\[CDATA\[([\s\S]*?)\]\]>\s*$/);
+  return m ? m[1].trim() : s.trim();
+}
 
 export function parseBlogRss(xml: string): BlogItem[] {
   const itemRegex = /<item>([\s\S]*?)<\/item>/g;
   const pickTag = (block: string, tag: string) => {
     const m = block.match(new RegExp(`<${tag}>([\\s\\S]*?)<\\/${tag}>`));
-    return m ? m[1].trim() : "";
+    return m ? unwrapCdata(m[1]) : "";
   };
 
   const items: BlogItem[] = [];
