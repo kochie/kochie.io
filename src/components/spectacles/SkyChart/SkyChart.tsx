@@ -38,6 +38,9 @@ function projectToChart(star: CatalogStar, lstHours: number) {
   return { cx: round3(CENTER + x * RADIUS), cy: round3(CENTER + y * RADIUS) };
 }
 
+// Cycle every 2.8s through the non-studio nodes; one slot owns the flicker at a time.
+const STUDIO_FLICKER_MS = 2800;
+
 export function SkyChart({ asterism, initialDate }: Props) {
   const [now, setNow] = useState(() => new Date(initialDate));
   const [layer, setLayer] = useState<Layer>("both");
@@ -45,6 +48,30 @@ export function SkyChart({ asterism, initialDate }: Props) {
   const dragRef = useRef<{ startX: number; startTheta: number } | null>(null);
   const isDraggingRef = useRef(false);
   const [theta, setTheta] = useState(0);
+  const [activeStudioIdx, setActiveStudioIdx] = useState(0);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  const nonStudio = useMemo(
+    () => asterism.filter((n) => n.kind !== "studio"),
+    [asterism],
+  );
+
+  // Detect prefers-reduced-motion once on mount; under reduced motion we
+  // surface every label statically rather than cycling them.
+  useEffect(() => {
+    setReducedMotion(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false);
+  }, []);
+
+  // Advance the spotlight through the non-studio nodes. Animation duration on
+  // each label matches this interval exactly so the fade-out lands as the next
+  // node fades in.
+  useEffect(() => {
+    if (reducedMotion || nonStudio.length === 0) return;
+    const id = setInterval(() => {
+      setActiveStudioIdx((i) => (i + 1) % nonStudio.length);
+    }, STUDIO_FLICKER_MS);
+    return () => clearInterval(id);
+  }, [reducedMotion, nonStudio.length]);
 
   // tick the clock every minute so the LST advances and projected positions update
   useEffect(() => {
@@ -120,20 +147,25 @@ export function SkyChart({ asterism, initialDate }: Props) {
         <span className="opacity-85">DRAG TO ROTATE</span>
       </div>
 
+      {/* The plate forces its subtree into dark mode regardless of the page's
+          theme — the chart always reads as a night-sky window. Inside this
+          element, all --color-* tokens resolve to their dark-mode values
+          (bg-deep = #1F2933, text = cream, patina = bright, etc.). */}
       <div
-        className="relative bg-(--color-bg-soft) border border-(--color-text) rounded-sm cursor-grab"
+        data-theme="dark"
+        className="relative bg-(--color-bg-deep) border border-(--color-rule-strong) rounded-sm cursor-grab"
         style={{ aspectRatio: "1 / 1.06" }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
       >
-        <div className="absolute inset-1 border border-(--color-rule-strong) rounded-sm pointer-events-none" />
+        <div className="absolute inset-1 border border-(--color-rule) rounded-sm pointer-events-none" />
         <div className="absolute top-3 left-4 right-4 flex justify-between font-mono text-[10px] text-(--color-text) tracking-widest">
           <span><span className="text-(--color-patina) font-bold">PL. KE — 001</span> · SOUTHERN SKY · MELBOURNE</span>
           <span>{effectiveDate.toLocaleString("en-AU", { timeZone: "Australia/Melbourne", hour12: false })}</span>
         </div>
 
-        <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="absolute inset-3 top-9 bottom-14" style={{ overflow: "visible" }}>
+        <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="absolute inset-3 top-9 bottom-20" style={{ overflow: "visible" }}>
           {/* Chart frame and observer cardinal marks — observer-relative,
               never rotate. */}
           <circle cx={CENTER} cy={CENTER} r={RADIUS} fill="none" stroke="var(--color-rule-strong)" strokeWidth="0.6" />
@@ -177,7 +209,27 @@ export function SkyChart({ asterism, initialDate }: Props) {
               the sphere. Labels stay upright. */}
           {(layer === "both" || layer === "studio") && studio && (
             <g>
-              {asterism.filter((n) => n.kind !== "studio").map((n) => (
+              {/* Flicker keyframes — one cycle = one slot of the spotlight loop.
+                  Multi-step opacity bumps in the first 15% give the entrance
+                  its "twinkling on" character; long hold; smooth fade out. */}
+              <style>{`
+                @keyframes sky-studio-flicker {
+                  0%   { opacity: 0; }
+                  3%   { opacity: 0.7; }
+                  6%   { opacity: 0.1; }
+                  9%   { opacity: 0.85; }
+                  12%  { opacity: 0.4; }
+                  15%  { opacity: 1; }
+                  85%  { opacity: 1; }
+                  100% { opacity: 0; }
+                }
+                .sky-studio-spot { opacity: 0; }
+                .sky-studio-spot--active {
+                  animation: sky-studio-flicker ${STUDIO_FLICKER_MS}ms ease-out 1 forwards;
+                }
+                .sky-studio-spot--static { opacity: 1; }
+              `}</style>
+              {nonStudio.map((n) => (
                 <line
                   key={`l-${n.letter}-${n.kind}`}
                   x1={CENTER + studio.x * RADIUS}
@@ -190,6 +242,33 @@ export function SkyChart({ asterism, initialDate }: Props) {
                   opacity="0.6"
                 />
               ))}
+              {/* Cycling halo — only the spotlight glow lives in the SVG so it
+                  pulses at the star's actual position. The label text sits in
+                  the HTML strip below the chart so it can never overflow the
+                  chart frame. */}
+              {nonStudio.map((n, i) => {
+                const cx = CENTER + n.x * RADIUS;
+                const cy = CENTER + n.y * RADIUS;
+                const haloFill = n.kind === "product" ? "var(--color-patina)" : "var(--color-signal)";
+                const haloR = n.kind === "product" ? 9 : 7;
+                const cls = reducedMotion
+                  ? "sky-studio-spot sky-studio-spot--static"
+                  : i === activeStudioIdx
+                    ? "sky-studio-spot sky-studio-spot--active"
+                    : "sky-studio-spot";
+                return (
+                  <circle
+                    key={`halo-${n.letter}-${n.kind}`}
+                    className={cls}
+                    cx={cx}
+                    cy={cy}
+                    r={haloR}
+                    fill={haloFill}
+                    opacity="0.32"
+                    style={{ pointerEvents: "none" }}
+                  />
+                );
+              })}
               {asterism.map((n) => (
                 <Link key={`${n.letter}-${n.kind}`} href={n.href}>
                   <g className="group cursor-pointer">
@@ -220,6 +299,40 @@ export function SkyChart({ asterism, initialDate }: Props) {
             </g>
           )}
         </svg>
+
+        {/* Studio-layer label strip — fixed-position HTML so labels can never
+            overflow the chart frame regardless of length. Each non-studio
+            node has a slot stacked at the same coordinates; the cycling
+            flicker class controls which is visible at any given moment. */}
+        {(layer === "both" || layer === "studio") && nonStudio.length > 0 && (
+          <div className="absolute bottom-12 left-4 right-4 h-8 pointer-events-none">
+            {nonStudio.map((n, i) => {
+              const cls = reducedMotion
+                ? i === 0
+                  ? "sky-studio-spot sky-studio-spot--static"
+                  : "sky-studio-spot"
+                : i === activeStudioIdx
+                  ? "sky-studio-spot sky-studio-spot--active"
+                  : "sky-studio-spot";
+              const accent = n.kind === "product" ? "var(--color-patina)" : "var(--color-signal)";
+              return (
+                <div
+                  key={`label-${n.letter}-${n.kind}`}
+                  className={`${cls} absolute inset-0 flex flex-col items-center justify-center text-center font-mono`}
+                >
+                  <div className="text-[10px] font-bold tracking-wider text-(--color-text) truncate max-w-full px-2">
+                    <span style={{ color: accent }}>●</span> {n.label}
+                  </div>
+                  {n.sublabel && (
+                    <div className="text-[9px] text-(--color-text-soft) mt-0.5 truncate max-w-full px-2">
+                      {n.sublabel}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
 
         <div className="absolute bottom-7 left-4 right-4 pt-2 border-t border-(--color-rule) flex justify-between font-mono text-[9.5px] text-(--color-text-soft) tracking-widest">
           <span><span className="text-(--color-patina)">●</span> Live · rotates with local time</span>

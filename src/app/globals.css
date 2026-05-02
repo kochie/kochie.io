@@ -29,8 +29,11 @@
   --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
 }
 
-/* dark theme overrides via [data-theme="dark"] on <html> */
-:root[data-theme="dark"] {
+/* Dark theme overrides — applied either to <html data-theme="dark">
+   or to any subtree opting into dark via data-theme="dark" (e.g. the
+   Sky Chart, which always reads as a window into the night regardless
+   of the surrounding page mode). */
+[data-theme="dark"] {
   --color-bg: #2A3340;
   --color-bg-deep: #1F2933;
   --color-bg-soft: #363F4D;
