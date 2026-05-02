@@ -2,7 +2,7 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  /* light tokens (default) */
+  /* light tokens (default) — static values, Tailwind resolves at build */
   --color-bg: #F4EDD9;
   --color-bg-deep: #ECE2C6;
   --color-bg-soft: #FAF6E8;
@@ -16,12 +16,17 @@
   --color-rule: rgba(31, 41, 51, 0.14);
   --color-rule-strong: rgba(31, 41, 51, 0.30);
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
-
   --container-ui: 1200px;
   --container-wide: 880px;
   --container-prose: 640px;
+}
+
+/* Font tokens reference runtime CSS vars from next/font (set on <body> by
+   Geist's module classes), so use @theme inline to preserve the var()
+   references through to the generated CSS instead of resolving at build. */
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
 }
 
 /* dark theme overrides via [data-theme="dark"] on <html> */
