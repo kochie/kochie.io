@@ -134,86 +134,91 @@ export function SkyChart({ asterism, initialDate }: Props) {
         </div>
 
         <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="absolute inset-3 top-9 bottom-14" style={{ overflow: "visible" }}>
-          <g transform={`rotate(${theta} ${CENTER} ${CENTER})`}>
-            <circle cx={CENTER} cy={CENTER} r={RADIUS} fill="none" stroke="var(--color-rule-strong)" strokeWidth="0.6" />
-            <text x={CENTER} y="6" textAnchor="middle" fontSize="6.5" fill="var(--color-text-soft)">N</text>
-            <text x={SIZE - 6} y={CENTER + 3} textAnchor="end" fontSize="6.5" fill="var(--color-text-soft)">E</text>
-            <text x={CENTER} y={SIZE - 2} textAnchor="middle" fontSize="6.5" fill="var(--color-text-soft)">S</text>
-            <text x="6" y={CENTER + 3} fontSize="6.5" fill="var(--color-text-soft)">W</text>
+          {/* Chart frame and observer cardinal marks — observer-relative,
+              never rotate. */}
+          <circle cx={CENTER} cy={CENTER} r={RADIUS} fill="none" stroke="var(--color-rule-strong)" strokeWidth="0.6" />
+          <text x={CENTER} y="6" textAnchor="middle" fontSize="6.5" fill="var(--color-text-soft)">N</text>
+          <text x={SIZE - 6} y={CENTER + 3} textAnchor="end" fontSize="6.5" fill="var(--color-text-soft)">E</text>
+          <text x={CENTER} y={SIZE - 2} textAnchor="middle" fontSize="6.5" fill="var(--color-text-soft)">S</text>
+          <text x="6" y={CENTER + 3} fontSize="6.5" fill="var(--color-text-soft)">W</text>
 
-            {(layer === "both" || layer === "sky") && (
-              <g>
-                {BACKGROUND_STARS.concat(POINTERS).map((s) => {
-                  const p = projectToChart(s, lst);
-                  if (!p) return null;
-                  return <circle key={s.name} cx={p.cx} cy={p.cy} r={magnitudeRadius(s.magnitude) * 0.7} fill="var(--color-text)" opacity="0.7" />;
-                })}
-                {(() => {
-                  const acrux = projectToChart(SOUTHERN_CROSS[0], lst);
-                  const mimosa = projectToChart(SOUTHERN_CROSS[1], lst);
-                  const gacrux = projectToChart(SOUTHERN_CROSS[2], lst);
-                  const imai = projectToChart(SOUTHERN_CROSS[3], lst);
-                  if (!acrux || !mimosa || !gacrux || !imai) return null;
-                  return (
-                    <g stroke="var(--color-text)" strokeWidth="0.5" strokeOpacity="0.55" strokeLinecap="round">
-                      <line x1={gacrux.cx} y1={gacrux.cy} x2={acrux.cx} y2={acrux.cy} />
-                      <line x1={imai.cx} y1={imai.cy} x2={mimosa.cx} y2={mimosa.cy} />
-                    </g>
-                  );
-                })()}
-                {SOUTHERN_CROSS.map((s) => {
-                  const p = projectToChart(s, lst);
-                  if (!p) return null;
-                  return <circle key={s.name} cx={p.cx} cy={p.cy} r={magnitudeRadius(s.magnitude)} fill={s.color ?? "var(--color-text)"} />;
-                })}
-              </g>
-            )}
+          {/* Real sky — celestial bodies rotate with the celestial sphere
+              (LST advance + drag + auto-tick all feed into theta). */}
+          {(layer === "both" || layer === "sky") && (
+            <g transform={`rotate(${theta} ${CENTER} ${CENTER})`}>
+              {BACKGROUND_STARS.concat(POINTERS).map((s) => {
+                const p = projectToChart(s, lst);
+                if (!p) return null;
+                return <circle key={s.name} cx={p.cx} cy={p.cy} r={magnitudeRadius(s.magnitude) * 0.7} fill={s.color ?? "var(--color-text)"} opacity="0.7" />;
+              })}
+              {(() => {
+                const acrux = projectToChart(SOUTHERN_CROSS[0], lst);
+                const mimosa = projectToChart(SOUTHERN_CROSS[1], lst);
+                const gacrux = projectToChart(SOUTHERN_CROSS[2], lst);
+                const imai = projectToChart(SOUTHERN_CROSS[3], lst);
+                if (!acrux || !mimosa || !gacrux || !imai) return null;
+                return (
+                  <g stroke="var(--color-text)" strokeWidth="0.5" strokeOpacity="0.55" strokeLinecap="round">
+                    <line x1={gacrux.cx} y1={gacrux.cy} x2={acrux.cx} y2={acrux.cy} />
+                    <line x1={imai.cx} y1={imai.cy} x2={mimosa.cx} y2={mimosa.cy} />
+                  </g>
+                );
+              })()}
+              {SOUTHERN_CROSS.map((s) => {
+                const p = projectToChart(s, lst);
+                if (!p) return null;
+                return <circle key={s.name} cx={p.cx} cy={p.cy} r={magnitudeRadius(s.magnitude)} fill={s.color ?? "var(--color-text)"} />;
+              })}
+            </g>
+          )}
 
-            {(layer === "both" || layer === "studio") && studio && (
-              <g>
-                {asterism.filter((n) => n.kind !== "studio").map((n) => (
-                  <line
-                    key={`l-${n.letter}-${n.kind}`}
-                    x1={CENTER + studio.x * RADIUS}
-                    y1={CENTER + studio.y * RADIUS}
-                    x2={CENTER + n.x * RADIUS}
-                    y2={CENTER + n.y * RADIUS}
-                    stroke="var(--color-patina)"
-                    strokeWidth="0.5"
-                    strokeDasharray="1.5 2"
-                    opacity="0.6"
-                  />
-                ))}
-                {asterism.map((n) => (
-                  <Link key={`${n.letter}-${n.kind}`} href={n.href}>
-                    <g className="group cursor-pointer">
-                      {n.kind === "studio" && (
-                        <circle cx={CENTER + n.x * RADIUS} cy={CENTER + n.y * RADIUS} r="22" fill="var(--color-signal)" opacity="0.18" />
-                      )}
-                      {n.kind === "product" && (
-                        <circle cx={CENTER + n.x * RADIUS} cy={CENTER + n.y * RADIUS} r="14" fill="var(--color-patina)" opacity="0.16" />
-                      )}
-                      <circle
-                        cx={CENTER + n.x * RADIUS}
-                        cy={CENTER + n.y * RADIUS}
-                        r={n.kind === "studio" ? 5.2 : n.kind === "product" ? 3.4 : 2.4}
-                        fill={n.kind === "studio" ? "var(--color-signal)" : n.kind === "product" ? "var(--color-patina)" : "var(--color-text)"}
-                        stroke="var(--color-bg-deep)"
-                        strokeWidth="0.9"
-                      />
-                      {n.kind === "studio" && (
-                        <g fontSize="7" fontFamily="Geist Mono, ui-monospace, monospace">
-                          <line x1={CENTER + n.x * RADIUS} y1={CENTER + n.y * RADIUS} x2={CENTER + n.x * RADIUS - 52} y2={CENTER + n.y * RADIUS} stroke="var(--color-rule-strong)" strokeWidth="0.4" />
-                          <text x={CENTER + n.x * RADIUS - 54} y={CENTER + n.y * RADIUS - 2} textAnchor="end" fill="var(--color-text)" fontWeight="700">{n.label}</text>
-                          <text x={CENTER + n.x * RADIUS - 54} y={CENTER + n.y * RADIUS + 6} textAnchor="end" fill="var(--color-text-soft)" fontSize="6">{n.sublabel}</text>
-                        </g>
-                      )}
-                    </g>
-                  </Link>
-                ))}
-              </g>
-            )}
-          </g>
+          {/* Studio asterism — fixed to the chart, doesn't rotate. The studio
+              is the observer; its constellation is painted on the plate, not
+              the sphere. Labels stay upright. */}
+          {(layer === "both" || layer === "studio") && studio && (
+            <g>
+              {asterism.filter((n) => n.kind !== "studio").map((n) => (
+                <line
+                  key={`l-${n.letter}-${n.kind}`}
+                  x1={CENTER + studio.x * RADIUS}
+                  y1={CENTER + studio.y * RADIUS}
+                  x2={CENTER + n.x * RADIUS}
+                  y2={CENTER + n.y * RADIUS}
+                  stroke="var(--color-patina)"
+                  strokeWidth="0.5"
+                  strokeDasharray="1.5 2"
+                  opacity="0.6"
+                />
+              ))}
+              {asterism.map((n) => (
+                <Link key={`${n.letter}-${n.kind}`} href={n.href}>
+                  <g className="group cursor-pointer">
+                    {n.kind === "studio" && (
+                      <circle cx={CENTER + n.x * RADIUS} cy={CENTER + n.y * RADIUS} r="22" fill="var(--color-signal)" opacity="0.18" />
+                    )}
+                    {n.kind === "product" && (
+                      <circle cx={CENTER + n.x * RADIUS} cy={CENTER + n.y * RADIUS} r="14" fill="var(--color-patina)" opacity="0.16" />
+                    )}
+                    <circle
+                      cx={CENTER + n.x * RADIUS}
+                      cy={CENTER + n.y * RADIUS}
+                      r={n.kind === "studio" ? 5.2 : n.kind === "product" ? 3.4 : 2.4}
+                      fill={n.kind === "studio" ? "var(--color-signal)" : n.kind === "product" ? "var(--color-patina)" : "var(--color-text)"}
+                      stroke="var(--color-bg-deep)"
+                      strokeWidth="0.9"
+                    />
+                    {n.kind === "studio" && (
+                      <g fontSize="7" fontFamily="Geist Mono, ui-monospace, monospace">
+                        <line x1={CENTER + n.x * RADIUS} y1={CENTER + n.y * RADIUS} x2={CENTER + n.x * RADIUS - 52} y2={CENTER + n.y * RADIUS} stroke="var(--color-rule-strong)" strokeWidth="0.4" />
+                        <text x={CENTER + n.x * RADIUS - 54} y={CENTER + n.y * RADIUS - 2} textAnchor="end" fill="var(--color-text)" fontWeight="700">{n.label}</text>
+                        <text x={CENTER + n.x * RADIUS - 54} y={CENTER + n.y * RADIUS + 6} textAnchor="end" fill="var(--color-text-soft)" fontSize="6">{n.sublabel}</text>
+                      </g>
+                    )}
+                  </g>
+                </Link>
+              ))}
+            </g>
+          )}
         </svg>
 
         <div className="absolute bottom-7 left-4 right-4 pt-2 border-t border-(--color-rule) flex justify-between font-mono text-[9.5px] text-(--color-text-soft) tracking-widest">
