@@ -7,6 +7,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 
 import "./globals.css";
 import Fathom from "@/components/Fathom";
+import { ThemeProvider } from "@/components/layout/ThemeProvider";
 
 import type { Metadata, Viewport } from "next";
 
@@ -70,15 +71,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className={`${GeistSans.variable} ${GeistMono.variable}`}>
-        <TooltipProvider>
-          <Fathom />
-          <Toaster />
-          <Sonner />
-          {/* <ThemeButton /> */}
-          {children}
-        </TooltipProvider>
+        <ThemeProvider>
+          <TooltipProvider>
+            <Fathom />
+            <Toaster />
+            <Sonner />
+            {/* <ThemeButton /> */}
+            {children}
+          </TooltipProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
