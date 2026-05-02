@@ -10,7 +10,7 @@ export function Footer() {
             Kochie Engineering<span className="text-(--color-signal)"> /</span> Studio
           </div>
           <div className="text-xs mt-1.5 text-(--color-text-soft)/70">
-            Built in Melbourne · © {new Date().getFullYear()} Robert Koch · the studio side of the family
+            Built in Melbourne · © {new Date().getFullYear()} Robert Koch
           </div>
           <div className="mt-3.5 text-(--color-signal) opacity-70">
             <Filigree width={240} />

@@ -11,8 +11,8 @@ type Props = {
 
 export function Hero({ slotsOpen, quarter, aside }: Props) {
   return (
-    <section className="relative">
-      <div className="max-w-(--container-ui) mx-auto px-8 py-20 grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-12 items-center relative z-10">
+    <section className="relative pb-16">
+      <div className="max-w-(--container-ui) mx-auto px-8 pt-20 pb-12 grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-12 items-center relative z-10">
         <div>
           <AvailabilityPill slotsOpen={slotsOpen} quarter={quarter} />
           <h1 className="text-[4.5rem] leading-[0.95] font-semibold -tracking-[0.025em] max-w-[12ch]">
@@ -35,10 +35,18 @@ export function Hero({ slotsOpen, quarter, aside }: Props) {
         </div>
         <div>{aside}</div>
       </div>
-      <div className="absolute inset-x-0 bottom-0 h-[130px] pointer-events-none text-(--color-patina) opacity-85">
-        <Ridgeline className="absolute bottom-0 w-full h-full" />
+      {/* Distant Melbourne ridgeline — subtle silhouette, fades from transparent so the
+          hero ground reads as the dominant surface and the skyline as a horizon, not a wall. */}
+      <div
+        className="absolute inset-x-0 bottom-0 h-[68px] pointer-events-none text-(--color-patina)"
+        style={{
+          maskImage: "linear-gradient(to top, black 60%, transparent 100%)",
+          WebkitMaskImage: "linear-gradient(to top, black 60%, transparent 100%)",
+        }}
+      >
+        <Ridgeline className="absolute bottom-0 w-full h-full opacity-55" />
       </div>
-      <div className="absolute inset-x-0 bottom-0 h-1.5 bg-(--color-bg-deep)" />
+      <div className="absolute inset-x-0 bottom-0 h-px bg-(--color-bg-deep)" />
     </section>
   );
 }
