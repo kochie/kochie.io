@@ -4,7 +4,9 @@ dist/
 .next/
 .superpowers/
 .serena/
+.playwright-mcp/
 tsconfig.tsbuildinfo
+site-*.png
 
 **/.DS_Store
 

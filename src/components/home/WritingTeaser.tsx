@@ -1,4 +1,4 @@
-import { fetchBlogItems } from "@/lib/blog-rss";
+import { fetchBlogItems } from "@/lib/blog-feed";
 import { EssayCard } from "@/components/cards/EssayCard";
 import { SectionHead } from "@/components/chrome/SectionHead";
 

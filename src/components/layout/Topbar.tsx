@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ThemeToggle } from "./ThemeToggle";
+import { BookCallButton } from "@/components/booking/BookCallButton";
 
 export function Topbar() {
   return (
@@ -13,12 +14,9 @@ export function Topbar() {
           <Link href="/products" className="hover:text-(--color-text)">Products</Link>
           <Link href="/about" className="hover:text-(--color-text)">About</Link>
           <ThemeToggle />
-          <a
-            href="https://cal.com/kochie"
-            className="bg-(--color-signal) text-(--color-bg-deep) px-3 py-1 rounded-sm font-semibold"
-          >
+          <BookCallButton className="bg-(--color-signal) text-(--color-bg-deep) px-3 py-1 rounded-sm font-semibold">
             Book a call →
-          </a>
+          </BookCallButton>
         </nav>
       </div>
     </header>

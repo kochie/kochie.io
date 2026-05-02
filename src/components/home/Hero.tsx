@@ -1,5 +1,6 @@
 import { AvailabilityPill } from "@/components/chrome/AvailabilityPill";
 import { Ridgeline } from "@/components/chrome/Ridgeline";
+import { BookCallButton } from "@/components/booking/BookCallButton";
 import type { ReactNode } from "react";
 
 type Props = {
@@ -28,9 +29,9 @@ export function Hero({ slotsOpen, quarter, aside }: Props) {
             <a href="#work" className="text-sm font-semibold px-5 py-3 rounded-sm bg-(--color-signal) text-(--color-bg-deep) border border-(--color-signal) hover:bg-(--color-patina) hover:border-(--color-patina) hover:text-(--color-text) transition-colors">
               See selected work →
             </a>
-            <a href="https://cal.com/kochie" className="text-sm font-semibold px-5 py-3 rounded-sm border border-(--color-text) text-(--color-text) hover:bg-(--color-text) hover:text-(--color-bg-deep) transition-colors">
+            <BookCallButton className="text-sm font-semibold px-5 py-3 rounded-sm border border-(--color-text) text-(--color-text) hover:bg-(--color-text) hover:text-(--color-bg-deep) transition-colors">
               Book a call
-            </a>
+            </BookCallButton>
           </div>
         </div>
         <div>{aside}</div>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getAllWork } from "@/lib/content/work";
 import { WorkCard } from "@/components/cards/WorkCard";
 import { SectionHead } from "@/components/chrome/SectionHead";
+import { BookCallButton } from "@/components/booking/BookCallButton";
 
 export function SelectedWorkRow() {
   const items = getAllWork().slice(0, 3);
@@ -25,9 +26,9 @@ export function SelectedWorkRow() {
                 </p>
               </div>
               <div className="flex flex-wrap gap-3 mt-7">
-                <a href="https://cal.com/kochie" className="text-sm font-semibold px-5 py-3 rounded-sm bg-(--color-signal) text-(--color-bg-deep) border border-(--color-signal) hover:bg-(--color-patina) hover:border-(--color-patina) hover:text-(--color-text) transition-colors">
+                <BookCallButton className="text-sm font-semibold px-5 py-3 rounded-sm bg-(--color-signal) text-(--color-bg-deep) border border-(--color-signal) hover:bg-(--color-patina) hover:border-(--color-patina) hover:text-(--color-text) transition-colors">
                   Book a call →
-                </a>
+                </BookCallButton>
                 <Link href="/work" className="text-sm font-semibold px-5 py-3 rounded-sm border border-(--color-text) text-(--color-text) hover:bg-(--color-text) hover:text-(--color-bg-deep) transition-colors">
                   How I work
                 </Link>

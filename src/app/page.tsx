@@ -9,7 +9,7 @@ import { LiveStudio } from "@/components/spectacles/LiveStudio/LiveStudio";
 import { SectionHead } from "@/components/chrome/SectionHead";
 import { AVAILABILITY } from "@/lib/availability";
 import { getWeather } from "@/lib/bom";
-import { fetchBlogItems } from "@/lib/blog-rss";
+import { fetchBlogItems } from "@/lib/blog-feed";
 import { getNextFixture } from "@/lib/squiggle";
 
 export default async function Home() {

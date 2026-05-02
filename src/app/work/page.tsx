@@ -2,6 +2,7 @@ import { getAllWork } from "@/lib/content/work";
 import { WorkCard } from "@/components/cards/WorkCard";
 import { SectionHead } from "@/components/chrome/SectionHead";
 import { HowIWorkGrid } from "@/components/home/HowIWorkGrid";
+import { BookCallButton } from "@/components/booking/BookCallButton";
 
 export const metadata = { title: "Work · Kochie Engineering / Studio" };
 
@@ -16,9 +17,9 @@ export default function WorkIndex() {
           Below is how I work; case studies appear as engagements complete.
         </p>
         <div className="mt-8">
-          <a href="https://cal.com/kochie" className="text-sm font-semibold px-5 py-3 rounded-sm bg-(--color-signal) text-(--color-bg-deep) border border-(--color-signal)">
+          <BookCallButton className="text-sm font-semibold px-5 py-3 rounded-sm bg-(--color-signal) text-(--color-bg-deep) border border-(--color-signal)">
             Book a call →
-          </a>
+          </BookCallButton>
         </div>
       </section>
       <HowIWorkGrid />
