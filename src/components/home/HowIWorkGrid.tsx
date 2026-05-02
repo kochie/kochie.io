@@ -7,9 +7,9 @@ export function HowIWorkGrid() {
       className="px-8 py-20"
       style={{ background: "linear-gradient(180deg, var(--color-patina-soft) 0%, var(--color-bg-deep) 100%)" }}
     >
-      <div className="max-w-[--container-ui] mx-auto">
+      <div className="max-w-(--container-ui) mx-auto">
         <SectionHead title="How I work" />
-        <p className="max-w-[60ch] text-[--color-text-mute] text-base mb-7">
+        <p className="max-w-[60ch] text-(--color-text-mute) text-base mb-7">
           Small scope. Fast feedback. Real numbers. Three engagement shapes — pick whichever fits.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

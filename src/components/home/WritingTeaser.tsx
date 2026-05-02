@@ -6,7 +6,7 @@ export async function WritingTeaser() {
   const items = await fetchBlogItems(3);
   if (items.length === 0) return null;
   return (
-    <section className="max-w-[--container-ui] mx-auto px-8 py-20">
+    <section className="max-w-(--container-ui) mx-auto px-8 py-20">
       <SectionHead
         title="From the blog"
         more={{ href: "https://blog.kochie.io", label: "Visit Field Journal ↗", external: true }}

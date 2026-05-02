@@ -75,14 +75,14 @@ export function SkyChart({ asterism, initialDate }: Props) {
 
   return (
     <div>
-      <div className="flex justify-between items-center mb-3 font-mono text-[11px] text-[--color-text-soft] tracking-wider">
-        <div className="inline-flex border border-[--color-rule-strong] rounded-sm overflow-hidden bg-[--color-bg-soft]">
+      <div className="flex justify-between items-center mb-3 font-mono text-[11px] text-(--color-text-soft) tracking-wider">
+        <div className="inline-flex border border-(--color-rule-strong) rounded-sm overflow-hidden bg-(--color-bg-soft)">
           {(["both", "studio", "sky"] as const).map((opt) => (
             <button
               key={opt}
               type="button"
               onClick={() => setLayer(opt)}
-              className={`px-3 py-1.5 capitalize ${layer === opt ? "bg-[--color-text] text-[--color-bg-deep]" : "text-[--color-text-mute]"}`}
+              className={`px-3 py-1.5 capitalize ${layer === opt ? "bg-(--color-text) text-(--color-bg-deep)" : "text-(--color-text-mute)"}`}
             >
               {opt}
             </button>
@@ -92,15 +92,15 @@ export function SkyChart({ asterism, initialDate }: Props) {
       </div>
 
       <div
-        className="relative bg-[--color-bg-soft] border border-[--color-text] rounded-sm cursor-grab"
+        className="relative bg-(--color-bg-soft) border border-(--color-text) rounded-sm cursor-grab"
         style={{ aspectRatio: "1 / 1.06" }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
       >
-        <div className="absolute inset-1 border border-[--color-rule-strong] rounded-sm pointer-events-none" />
-        <div className="absolute top-3 left-4 right-4 flex justify-between font-mono text-[10px] text-[--color-text] tracking-widest">
-          <span><span className="text-[--color-patina] font-bold">PL. KE — 001</span> · SOUTHERN SKY · MELBOURNE</span>
+        <div className="absolute inset-1 border border-(--color-rule-strong) rounded-sm pointer-events-none" />
+        <div className="absolute top-3 left-4 right-4 flex justify-between font-mono text-[10px] text-(--color-text) tracking-widest">
+          <span><span className="text-(--color-patina) font-bold">PL. KE — 001</span> · SOUTHERN SKY · MELBOURNE</span>
           <span>{effectiveDate.toLocaleString("en-AU", { timeZone: "Australia/Melbourne", hour12: false })}</span>
         </div>
 
@@ -187,14 +187,14 @@ export function SkyChart({ asterism, initialDate }: Props) {
           </g>
         </svg>
 
-        <div className="absolute bottom-7 left-4 right-4 pt-2 border-t border-[--color-rule] flex justify-between font-mono text-[9.5px] text-[--color-text-soft] tracking-widest">
-          <span><span className="text-[--color-patina]">●</span> Live · rotates with local time</span>
-          <span>Drawn by <strong className="text-[--color-text] font-semibold">R. Koch</strong> · Melbourne · J2026</span>
+        <div className="absolute bottom-7 left-4 right-4 pt-2 border-t border-(--color-rule) flex justify-between font-mono text-[9.5px] text-(--color-text-soft) tracking-widest">
+          <span><span className="text-(--color-patina)">●</span> Live · rotates with local time</span>
+          <span>Drawn by <strong className="text-(--color-text) font-semibold">R. Koch</strong> · Melbourne · J2026</span>
         </div>
       </div>
 
-      <div className="mt-3.5 border border-[--color-rule] rounded-sm bg-[--color-bg-soft] px-3.5 py-2.5 grid grid-cols-[auto_1fr_auto] gap-3.5 items-center font-mono text-xs text-[--color-text-mute]">
-        <span className="text-[--color-patina] font-bold tracking-wider">TIME</span>
+      <div className="mt-3.5 border border-(--color-rule) rounded-sm bg-(--color-bg-soft) px-3.5 py-2.5 grid grid-cols-[auto_1fr_auto] gap-3.5 items-center font-mono text-xs text-(--color-text-mute)">
+        <span className="text-(--color-patina) font-bold tracking-wider">TIME</span>
         <input
           type="range"
           min={0}
@@ -202,9 +202,9 @@ export function SkyChart({ asterism, initialDate }: Props) {
           step={15}
           value={scrubMinutes}
           onChange={(e) => setScrubMinutes(parseInt(e.target.value))}
-          className="w-full accent-[--color-signal]"
+          className="w-full accent-(--color-signal)"
         />
-        <span className="text-[--color-text] font-semibold whitespace-nowrap">
+        <span className="text-(--color-text) font-semibold whitespace-nowrap">
           {scrubMinutes === 0 ? "now" : `+${Math.round(scrubMinutes / 60)}h`}
         </span>
       </div>

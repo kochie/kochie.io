@@ -35,7 +35,7 @@ export default async function Home() {
         quarter={AVAILABILITY.quarter}
         aside={<SkyChart asterism={asterism} initialDate={initial.timestamp} />}
       />
-      <section className="max-w-[--container-ui] mx-auto px-8 py-20 bg-[--color-bg-deep]">
+      <section className="max-w-(--container-ui) mx-auto px-8 py-20 bg-(--color-bg-deep)">
         <SectionHead title="The studio, today" sub="auto-updates every minute" />
         <LiveStudio initial={initial} />
       </section>

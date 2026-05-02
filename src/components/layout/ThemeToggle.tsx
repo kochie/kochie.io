@@ -16,11 +16,11 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={() => setTheme(next)}
-      className="font-mono text-xs uppercase tracking-wider px-2 py-0.5 border border-[--color-rule] rounded-full inline-flex items-center gap-1.5 text-[--color-text-soft] hover:text-[--color-text]"
+      className="font-mono text-xs uppercase tracking-wider px-2 py-0.5 border border-(--color-rule) rounded-full inline-flex items-center gap-1.5 text-(--color-text-soft) hover:text-(--color-text)"
       aria-label={`Switch to ${next} mode`}
     >
       <span
-        className="w-2 h-2 rounded-full bg-[--color-signal]"
+        className="w-2 h-2 rounded-full bg-(--color-signal)"
         style={{ boxShadow: "0 0 6px var(--color-signal)" }}
         aria-hidden="true"
       />

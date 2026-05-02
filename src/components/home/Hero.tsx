@@ -12,33 +12,33 @@ type Props = {
 export function Hero({ slotsOpen, quarter, aside }: Props) {
   return (
     <section className="relative">
-      <div className="max-w-[--container-ui] mx-auto px-8 py-20 grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-12 items-center relative z-10">
+      <div className="max-w-(--container-ui) mx-auto px-8 py-20 grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-12 items-center relative z-10">
         <div>
           <AvailabilityPill slotsOpen={slotsOpen} quarter={quarter} />
           <h1 className="text-[4.5rem] leading-[0.95] font-semibold -tracking-[0.025em] max-w-[12ch]">
             A studio of one.
-            <span className="block text-[2.625rem] leading-[1] font-normal italic text-[--color-patina] mt-2">
+            <span className="block text-[2.625rem] leading-[1] font-normal italic text-(--color-patina) mt-2">
               Melbourne.
             </span>
           </h1>
-          <p className="text-[1.1875rem] leading-relaxed text-[--color-text-mute] max-w-[50ch] mt-7 mb-8">
+          <p className="text-[1.1875rem] leading-relaxed text-(--color-text-mute) max-w-[50ch] mt-7 mb-8">
             Rob Koch builds small, sharp software and writes about how it gets made. Available for a small number of engineering engagements per year — AI security, AWS internals, and systems work.
           </p>
           <div className="flex gap-3">
-            <a href="#work" className="text-sm font-semibold px-5 py-3 rounded-sm bg-[--color-signal] text-[--color-bg-deep] border border-[--color-signal] hover:bg-[--color-patina] hover:border-[--color-patina] hover:text-[--color-text] transition-colors">
+            <a href="#work" className="text-sm font-semibold px-5 py-3 rounded-sm bg-(--color-signal) text-(--color-bg-deep) border border-(--color-signal) hover:bg-(--color-patina) hover:border-(--color-patina) hover:text-(--color-text) transition-colors">
               See selected work →
             </a>
-            <a href="https://cal.com/kochie" className="text-sm font-semibold px-5 py-3 rounded-sm border border-[--color-text] text-[--color-text] hover:bg-[--color-text] hover:text-[--color-bg-deep] transition-colors">
+            <a href="https://cal.com/kochie" className="text-sm font-semibold px-5 py-3 rounded-sm border border-(--color-text) text-(--color-text) hover:bg-(--color-text) hover:text-(--color-bg-deep) transition-colors">
               Book a call
             </a>
           </div>
         </div>
         <div>{aside}</div>
       </div>
-      <div className="absolute inset-x-0 bottom-0 h-[130px] pointer-events-none text-[--color-patina] opacity-85">
+      <div className="absolute inset-x-0 bottom-0 h-[130px] pointer-events-none text-(--color-patina) opacity-85">
         <Ridgeline className="absolute bottom-0 w-full h-full" />
       </div>
-      <div className="absolute inset-x-0 bottom-0 h-1.5 bg-[--color-bg-deep]" />
+      <div className="absolute inset-x-0 bottom-0 h-1.5 bg-(--color-bg-deep)" />
     </section>
   );
 }

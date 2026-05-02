@@ -11,9 +11,9 @@ export function LiveStudio({ initial }: { initial: LiveStudioData }) {
     ? "—"
     : `${Math.round(data.weather.tempC)}°C${data.weather.rh ? ` · ${Math.round(data.weather.rh)}% rh` : ""}${data.weather.stale ? " ~" : ""}`;
   return (
-    <div className="border border-[--color-rule-strong] rounded-sm bg-[--color-bg-soft] overflow-hidden">
+    <div className="border border-(--color-rule-strong) rounded-sm bg-(--color-bg-soft) overflow-hidden">
       <LiveBar melbourne={data.melbourne} />
-      <div className="grid grid-cols-2 md:grid-cols-4 border-t border-[--color-rule]">
+      <div className="grid grid-cols-2 md:grid-cols-4 border-t border-(--color-rule)">
         <LiveCell label="Local time" value={data.melbourne} meta="gmt+11" />
         <LiveCell label="Weather (BOM)" value={tempCell} meta={data.weather.conditions} />
         <LiveCell
