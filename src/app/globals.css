@@ -111,3 +111,38 @@ html, body {
 @media (prefers-reduced-motion: reduce) {
   .section-rise { animation: none !important; opacity: 1; transform: none; }
 }
+
+/* Micro-craft pass — focus rings, scrollbar, page transitions, link styling. */
+
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Subtle scrollbar — cream track, signal-yellow thumb on hover. WebKit only;
+   Firefox uses the system default (which is fine). */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--color-rule-strong);
+  border-radius: 999px;
+  border: 2px solid var(--color-bg);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-signal); }
+
+/* Page route fade — View Transitions API. Chromium-only; degrades cleanly. */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) {
+  animation-duration: 90ms;
+}
+
+/* Optical kerning on the hero H1 at large sizes. Negative letter-spacing
+   tightens the display H1; smaller sizes fall back to the default. */
+.hero-h1 {
+  letter-spacing: -0.025em;
+  font-feature-settings: "ss01", "ss02", "cv11";
+}
+@media (min-width: 1024px) {
+  .hero-h1 { letter-spacing: -0.035em; }
+}
