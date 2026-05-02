@@ -5,16 +5,40 @@ import { HowIWorkGrid } from "@/components/home/HowIWorkGrid";
 import { WritingTeaser } from "@/components/home/WritingTeaser";
 import { SkyChart } from "@/components/spectacles/SkyChart/SkyChart";
 import { getStudioAsterism } from "@/components/spectacles/SkyChart/asterism";
+import { LiveStudio } from "@/components/spectacles/LiveStudio/LiveStudio";
+import { SectionHead } from "@/components/chrome/SectionHead";
+import { AVAILABILITY } from "@/lib/availability";
+import { getWeather } from "@/lib/bom";
+import { fetchBlogItems } from "@/lib/blog-rss";
+import { getNextFixture } from "@/lib/squiggle";
 
-export default function Home() {
+export default async function Home() {
   const asterism = getStudioAsterism();
+  const [weather, blogItems, fixture] = await Promise.all([
+    getWeather(),
+    fetchBlogItems(1),
+    getNextFixture(),
+  ]);
+  const initial = {
+    timestamp: new Date().toISOString(),
+    melbourne: new Date().toLocaleString("en-AU", { timeZone: "Australia/Melbourne", hour: "2-digit", minute: "2-digit", hour12: false }),
+    weather,
+    availability: AVAILABILITY,
+    latestDispatch: blogItems[0] ?? null,
+    fixture,
+  };
+
   return (
     <main>
       <Hero
-        slotsOpen={2}
-        quarter="Q3 2026"
-        aside={<SkyChart asterism={asterism} initialDate={new Date().toISOString()} />}
+        slotsOpen={AVAILABILITY.slotsOpen}
+        quarter={AVAILABILITY.quarter}
+        aside={<SkyChart asterism={asterism} initialDate={initial.timestamp} />}
       />
+      <section className="max-w-[--container-ui] mx-auto px-8 py-20 bg-[--color-bg-deep]">
+        <SectionHead title="The studio, today" sub="auto-updates every minute" />
+        <LiveStudio initial={initial} />
+      </section>
       <SelectedWorkRow />
       <ProductsRow />
       <HowIWorkGrid />
