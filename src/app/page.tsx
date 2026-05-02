@@ -3,6 +3,7 @@ import { SelectedWorkRow } from "@/components/home/SelectedWorkRow";
 import { ProductsRow } from "@/components/home/ProductsRow";
 import { HowIWorkGrid } from "@/components/home/HowIWorkGrid";
 import { WritingTeaser } from "@/components/home/WritingTeaser";
+import { Closer } from "@/components/home/Closer";
 import { SkyChart } from "@/components/spectacles/SkyChart/SkyChart";
 import { getStudioAsterism } from "@/components/spectacles/SkyChart/asterism";
 import { LiveStudio } from "@/components/spectacles/LiveStudio/LiveStudio";
@@ -59,6 +60,7 @@ export default async function Home() {
       <SectionRise as="div">
         <WritingTeaser />
       </SectionRise>
+      <Closer />
     </main>
   );
 }
