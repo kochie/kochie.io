@@ -81,3 +81,33 @@ html, body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Composed scroll — sections rise 12px and fade in as they enter viewport.
+   Uses native CSS scroll-driven animations where supported (Chromium 115+,
+   Safari TP); IntersectionObserver class-toggle elsewhere. */
+@keyframes section-rise {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.section-rise {
+  opacity: 0;
+  animation: section-rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@supports (animation-timeline: view()) {
+  .section-rise {
+    animation: section-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 30%;
+  }
+}
+
+@supports not (animation-timeline: view()) {
+  .section-rise { animation: none; }
+  .section-rise.section-rise--in { animation: section-rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-rise { animation: none !important; opacity: 1; transform: none; }
+}

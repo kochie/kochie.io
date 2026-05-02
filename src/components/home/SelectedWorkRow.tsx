@@ -9,7 +9,7 @@ export function SelectedWorkRow() {
   return (
     <section id="work" className="bg-(--color-bg-deep)">
       <div className="max-w-(--container-ui) mx-auto px-4 md:px-8 py-20">
-        <SectionHead title="Selected work" more={{ href: "/work", label: "All work →" }} />
+        <SectionHead title="Selected work" kicker="// 02 · WORK" more={{ href: "/work", label: "All work →" }} />
         {items.length === 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-[1.4fr_1fr] gap-6 items-stretch">
             {/* Available-for-engagements panel — carries weight while case studies are empty */}

@@ -7,6 +7,7 @@ import { SkyChart } from "@/components/spectacles/SkyChart/SkyChart";
 import { getStudioAsterism } from "@/components/spectacles/SkyChart/asterism";
 import { LiveStudio } from "@/components/spectacles/LiveStudio/LiveStudio";
 import { SectionHead } from "@/components/chrome/SectionHead";
+import { SectionRise } from "@/components/chrome/SectionRise";
 import { AVAILABILITY } from "@/lib/availability";
 import { getWeather } from "@/lib/weather";
 import { fetchBlogItems } from "@/lib/blog-feed";
@@ -42,14 +43,22 @@ export default async function Home() {
         latestCommit={latestCommit}
         now={NOW}
       />
-      <section className="max-w-(--container-ui) mx-auto px-4 md:px-8 py-20 bg-(--color-bg-deep)">
-        <SectionHead title="The studio, today" sub="auto-updates every minute" />
+      <SectionRise className="max-w-(--container-ui) mx-auto px-4 md:px-8 py-20 bg-(--color-bg-deep)">
+        <SectionHead title="The studio, today" sub="auto-updates every minute" kicker="// 01 · STUDIO STATUS" />
         <LiveStudio initial={initial} />
-      </section>
-      <SelectedWorkRow />
-      <ProductsRow />
-      <HowIWorkGrid />
-      <WritingTeaser />
+      </SectionRise>
+      <SectionRise as="div">
+        <SelectedWorkRow />
+      </SectionRise>
+      <SectionRise as="div">
+        <ProductsRow />
+      </SectionRise>
+      <SectionRise as="div">
+        <HowIWorkGrid />
+      </SectionRise>
+      <SectionRise as="div">
+        <WritingTeaser />
+      </SectionRise>
     </main>
   );
 }

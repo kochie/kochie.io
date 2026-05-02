@@ -9,6 +9,7 @@ export async function WritingTeaser() {
     <section className="max-w-(--container-ui) mx-auto px-4 md:px-8 py-20">
       <SectionHead
         title="From the blog"
+        kicker="// 05 · DISPATCH"
         more={{ href: "https://blog.kochie.io", label: "Visit Field Journal ↗", external: true }}
       />
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">

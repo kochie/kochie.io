@@ -8,7 +8,7 @@ export function HowIWorkGrid() {
       style={{ background: "linear-gradient(180deg, var(--color-patina-soft) 0%, var(--color-bg-deep) 100%)" }}
     >
       <div className="max-w-(--container-ui) mx-auto">
-        <SectionHead title="How I work" />
+        <SectionHead title="How I work" kicker="// 04 · ENGAGEMENT" />
         <p className="max-w-[60ch] text-(--color-text-mute) text-base mb-7">
           Small scope. Fast feedback. Real numbers. Three engagement shapes — pick whichever fits.
         </p>
