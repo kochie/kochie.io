@@ -43,11 +43,34 @@ export function SkyChart({ asterism, initialDate }: Props) {
   const [layer, setLayer] = useState<Layer>("both");
   const [scrubMinutes, setScrubMinutes] = useState(0);
   const dragRef = useRef<{ startX: number; startTheta: number } | null>(null);
+  const isDraggingRef = useRef(false);
   const [theta, setTheta] = useState(0);
 
+  // tick the clock every minute so the LST advances and projected positions update
   useEffect(() => {
     const t = setInterval(() => setNow(new Date()), 60_000);
     return () => clearInterval(t);
+  }, []);
+
+  // slow visual auto-rotation — ~0.5°/sec, full revolution every ~12 minutes.
+  // Pauses while the user is dragging, and is disabled entirely under
+  // prefers-reduced-motion (the chart settles at theta=0 + LST positions).
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    let rafId = 0;
+    let lastTime = performance.now();
+    const tick = (t: number) => {
+      const dt = t - lastTime;
+      lastTime = t;
+      if (!isDraggingRef.current) {
+        // 0.5°/sec → dt(ms) * 0.0005°/ms
+        setTheta((th) => th + dt * 0.0005);
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
   }, []);
 
   const effectiveDate = useMemo(() => {
@@ -62,6 +85,7 @@ export function SkyChart({ asterism, initialDate }: Props) {
   );
 
   const onPointerDown = (e: React.PointerEvent) => {
+    isDraggingRef.current = true;
     dragRef.current = { startX: e.clientX, startTheta: theta };
     (e.target as HTMLElement).setPointerCapture(e.pointerId);
   };
@@ -71,6 +95,7 @@ export function SkyChart({ asterism, initialDate }: Props) {
     setTheta(dragRef.current.startTheta + dx * 0.4);
   };
   const onPointerUp = (e: React.PointerEvent) => {
+    isDraggingRef.current = false;
     dragRef.current = null;
     (e.target as HTMLElement).releasePointerCapture(e.pointerId);
   };
