@@ -38,8 +38,104 @@ function projectToChart(star: CatalogStar, lstHours: number) {
   return { cx: round3(CENTER + x * RADIUS), cy: round3(CENTER + y * RADIUS) };
 }
 
-// Cycle every 2.8s through the non-studio nodes; one slot owns the flicker at a time.
-const STUDIO_FLICKER_MS = 2800;
+// Each cycling label is held for ~9s of stable visibility, with the line-draw
+// and panel-fade entrance taking ~2s and the exit fade ~600ms. Total slot = 12s.
+const STUDIO_FLICKER_MS = 12000;
+
+// Label panel layout — both the always-on studio panel and the cycling
+// product/engagement panel anchor on the right side, leaving the left half
+// for the asterism cluster and its connecting lines. Coordinates are in
+// viewBox units (0–360) so they're independent of rendered size.
+const STUDIO_PANEL = { x: 208, y: 48, w: 142, h: 22 } as const;
+const CYCLE_PANEL = { x: 208, y: 288, w: 142, h: 22 } as const;
+// Maximum length (viewBox units) of each axial component of the 45° diagonal
+// that bridges the vertical column to the horizontal track. Each leader caps
+// its actual diag at 60% of the star→panel vertical distance, so stars close
+// to the panel midline don't degenerate into a wrong-way vertical.
+const MAX_DIAG = 50;
+
+type Panel = { x: number; y: number; w: number; h: number };
+
+/**
+ * Callout label: elbow leader (diagonal then horizontal) from a star to a
+ * fixed-position panel containing label + sublabel on a solid background.
+ */
+function ChartLabel({
+  starX,
+  starY,
+  panel,
+  label,
+  sublabel,
+  accent,
+  className,
+}: {
+  starX: number;
+  starY: number;
+  panel: Panel;
+  label: string;
+  sublabel?: string;
+  accent: string;
+  className?: string;
+}) {
+  // Three-segment leader with two 45° bends instead of one 90° corner:
+  //   1) vertical    — leaves the star at its own x, heading toward the panel
+  //   2) 45° diagonal — bridges the vertical column to the horizontal track
+  //   3) horizontal  — runs along the panel's midline into its left edge
+  // Stays in the chart's perimeter band (left column + top/bottom strip), so
+  // no leader crosses through the busy center where the sky rotates.
+  const panelMidY = panel.y + panel.h / 2;
+  const verticalDirection = panelMidY > starY ? 1 : -1;
+  const diag = Math.min(MAX_DIAG, Math.abs(panelMidY - starY) * 0.6);
+  const knee1 = { x: starX, y: panelMidY - verticalDirection * diag };
+  const knee2 = { x: starX + diag, y: panelMidY };
+  return (
+    <g className={className} style={{ pointerEvents: "none" }}>
+      <polyline
+        className="sky-leader"
+        points={`${starX},${starY} ${knee1.x},${knee1.y} ${knee2.x},${knee2.y} ${panel.x},${panelMidY}`}
+        pathLength={100}
+        fill="none"
+        stroke="var(--color-rule-strong)"
+        strokeWidth="0.5"
+        strokeDasharray={100}
+      />
+      <g className="sky-panel">
+        <rect
+          x={panel.x}
+          y={panel.y}
+          width={panel.w}
+          height={panel.h}
+          rx="1.5"
+          fill="var(--color-bg-deep)"
+          stroke="var(--color-rule)"
+          strokeWidth="0.5"
+        />
+        <circle cx={panel.x + 6} cy={panel.y + panel.h / 2} r="1.6" fill={accent} />
+        <text
+          x={panel.x + 11}
+          y={panel.y + 9}
+          fontSize="6.5"
+          fontFamily="Geist Mono, ui-monospace, monospace"
+          fontWeight="700"
+          fill="var(--color-text)"
+        >
+          {label}
+        </text>
+        {sublabel && (
+          <text
+            x={panel.x + 11}
+            y={panel.y + 17}
+            fontSize="5.5"
+            fontFamily="Geist Mono, ui-monospace, monospace"
+            fill="var(--color-text-soft)"
+          >
+            {sublabel}
+          </text>
+        )}
+      </g>
+    </g>
+  );
+}
 
 export function SkyChart({ asterism, initialDate }: Props) {
   const [now, setNow] = useState(() => new Date(initialDate));
@@ -165,7 +261,7 @@ export function SkyChart({ asterism, initialDate }: Props) {
           <span>{effectiveDate.toLocaleString("en-AU", { timeZone: "Australia/Melbourne", hour12: false })}</span>
         </div>
 
-        <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="absolute inset-3 top-9 bottom-20" style={{ overflow: "visible" }}>
+        <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="absolute inset-3 top-9 bottom-14" style={{ overflow: "hidden" }}>
           {/* Chart frame and observer cardinal marks — observer-relative,
               never rotate. */}
           <circle cx={CENTER} cy={CENTER} r={RADIUS} fill="none" stroke="var(--color-rule-strong)" strokeWidth="0.6" />
@@ -209,25 +305,43 @@ export function SkyChart({ asterism, initialDate }: Props) {
               the sphere. Labels stay upright. */}
           {(layer === "both" || layer === "studio") && studio && (
             <g>
-              {/* Flicker keyframes — one cycle = one slot of the spotlight loop.
-                  Multi-step opacity bumps in the first 15% give the entrance
-                  its "twinkling on" character; long hold; smooth fade out. */}
+              {/* Cycle keyframes — three coordinated tracks per slot:
+                    1) sky-spot-show: parent fades in, holds, fades out
+                    2) sky-leader-draw: line draws after parent visible (5–15%)
+                    3) sky-panel-show: panel waits until line is fully drawn,
+                       then fades in (15–20%) — so labels never appear without
+                       a finished line connecting them to their star. */}
               <style>{`
-                @keyframes sky-studio-flicker {
+                @keyframes sky-spot-show {
                   0%   { opacity: 0; }
-                  3%   { opacity: 0.7; }
-                  6%   { opacity: 0.1; }
-                  9%   { opacity: 0.85; }
-                  12%  { opacity: 0.4; }
-                  15%  { opacity: 1; }
-                  85%  { opacity: 1; }
+                  5%   { opacity: 1; }
+                  95%  { opacity: 1; }
                   100% { opacity: 0; }
                 }
+                @keyframes sky-leader-draw {
+                  0%   { stroke-dashoffset: 100; }
+                  5%   { stroke-dashoffset: 100; }
+                  15%  { stroke-dashoffset: 0; }
+                  100% { stroke-dashoffset: 0; }
+                }
+                @keyframes sky-panel-show {
+                  0%, 15% { opacity: 0; }
+                  20%     { opacity: 1; }
+                  100%    { opacity: 1; }
+                }
                 .sky-studio-spot { opacity: 0; }
+                .sky-studio-spot .sky-panel { opacity: 0; }
                 .sky-studio-spot--active {
-                  animation: sky-studio-flicker ${STUDIO_FLICKER_MS}ms ease-out 1 forwards;
+                  animation: sky-spot-show ${STUDIO_FLICKER_MS}ms ease-out 1 forwards;
+                }
+                .sky-studio-spot--active .sky-leader {
+                  animation: sky-leader-draw ${STUDIO_FLICKER_MS}ms ease-out 1 forwards;
+                }
+                .sky-studio-spot--active .sky-panel {
+                  animation: sky-panel-show ${STUDIO_FLICKER_MS}ms ease-out 1 forwards;
                 }
                 .sky-studio-spot--static { opacity: 1; }
+                .sky-studio-spot--static .sky-panel { opacity: 1; }
               `}</style>
               {nonStudio.map((n) => (
                 <line
@@ -242,17 +356,18 @@ export function SkyChart({ asterism, initialDate }: Props) {
                   opacity="0.6"
                 />
               ))}
-              {/* Cycling halo — only the spotlight glow lives in the SVG so it
-                  pulses at the star's actual position. The label text sits in
-                  the HTML strip below the chart so it can never overflow the
-                  chart frame. */}
+              {/* Cycling halo glows at each star — only the active one is
+                  visible at a time, sharing its flicker timing with the
+                  matching ChartLabel below. */}
               {nonStudio.map((n, i) => {
                 const cx = CENTER + n.x * RADIUS;
                 const cy = CENTER + n.y * RADIUS;
                 const haloFill = n.kind === "product" ? "var(--color-patina)" : "var(--color-signal)";
                 const haloR = n.kind === "product" ? 9 : 7;
                 const cls = reducedMotion
-                  ? "sky-studio-spot sky-studio-spot--static"
+                  ? i === 0
+                    ? "sky-studio-spot sky-studio-spot--static"
+                    : "sky-studio-spot"
                   : i === activeStudioIdx
                     ? "sky-studio-spot sky-studio-spot--active"
                     : "sky-studio-spot";
@@ -286,53 +401,46 @@ export function SkyChart({ asterism, initialDate }: Props) {
                       stroke="var(--color-bg-deep)"
                       strokeWidth="0.9"
                     />
-                    {n.kind === "studio" && (
-                      <g fontSize="7" fontFamily="Geist Mono, ui-monospace, monospace">
-                        <line x1={CENTER + n.x * RADIUS} y1={CENTER + n.y * RADIUS} x2={CENTER + n.x * RADIUS - 52} y2={CENTER + n.y * RADIUS} stroke="var(--color-rule-strong)" strokeWidth="0.4" />
-                        <text x={CENTER + n.x * RADIUS - 54} y={CENTER + n.y * RADIUS - 2} textAnchor="end" fill="var(--color-text)" fontWeight="700">{n.label}</text>
-                        <text x={CENTER + n.x * RADIUS - 54} y={CENTER + n.y * RADIUS + 6} textAnchor="end" fill="var(--color-text-soft)" fontSize="6">{n.sublabel}</text>
-                      </g>
-                    )}
                   </g>
                 </Link>
               ))}
+              {/* Studio callout — always on, anchored top-right. */}
+              <ChartLabel
+                starX={CENTER + studio.x * RADIUS}
+                starY={CENTER + studio.y * RADIUS}
+                panel={STUDIO_PANEL}
+                label={studio.label}
+                sublabel={studio.sublabel}
+                accent="var(--color-signal)"
+              />
+              {/* Cycling callouts — one slot at bottom-right. All non-studio
+                  nodes render their callout stacked at the same coordinates;
+                  the flicker class controls which is visible. */}
+              {nonStudio.map((n, i) => {
+                const cls = reducedMotion
+                  ? i === 0
+                    ? "sky-studio-spot sky-studio-spot--static"
+                    : "sky-studio-spot"
+                  : i === activeStudioIdx
+                    ? "sky-studio-spot sky-studio-spot--active"
+                    : "sky-studio-spot";
+                const accent = n.kind === "product" ? "var(--color-patina)" : "var(--color-signal)";
+                return (
+                  <ChartLabel
+                    key={`callout-${n.letter}-${n.kind}`}
+                    className={cls}
+                    starX={CENTER + n.x * RADIUS}
+                    starY={CENTER + n.y * RADIUS}
+                    panel={CYCLE_PANEL}
+                    label={n.label}
+                    sublabel={n.sublabel}
+                    accent={accent}
+                  />
+                );
+              })}
             </g>
           )}
         </svg>
-
-        {/* Studio-layer label strip — fixed-position HTML so labels can never
-            overflow the chart frame regardless of length. Each non-studio
-            node has a slot stacked at the same coordinates; the cycling
-            flicker class controls which is visible at any given moment. */}
-        {(layer === "both" || layer === "studio") && nonStudio.length > 0 && (
-          <div className="absolute bottom-12 left-4 right-4 h-8 pointer-events-none">
-            {nonStudio.map((n, i) => {
-              const cls = reducedMotion
-                ? i === 0
-                  ? "sky-studio-spot sky-studio-spot--static"
-                  : "sky-studio-spot"
-                : i === activeStudioIdx
-                  ? "sky-studio-spot sky-studio-spot--active"
-                  : "sky-studio-spot";
-              const accent = n.kind === "product" ? "var(--color-patina)" : "var(--color-signal)";
-              return (
-                <div
-                  key={`label-${n.letter}-${n.kind}`}
-                  className={`${cls} absolute inset-0 flex flex-col items-center justify-center text-center font-mono`}
-                >
-                  <div className="text-[10px] font-bold tracking-wider text-(--color-text) truncate max-w-full px-2">
-                    <span style={{ color: accent }}>●</span> {n.label}
-                  </div>
-                  {n.sublabel && (
-                    <div className="text-[9px] text-(--color-text-soft) mt-0.5 truncate max-w-full px-2">
-                      {n.sublabel}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        )}
 
         <div className="absolute bottom-7 left-4 right-4 pt-2 border-t border-(--color-rule) flex justify-between font-mono text-[9.5px] text-(--color-text-soft) tracking-widest">
           <span><span className="text-(--color-patina)">●</span> Live · rotates with local time</span>

@@ -33,8 +33,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <ThemeProvider>
           <Fathom />
-          <Topbar />
-          <PolychromeBand />
+          <div className="sticky top-0 z-50">
+            <Topbar />
+            <PolychromeBand />
+          </div>
           {children}
           <Footer />
         </ThemeProvider>
