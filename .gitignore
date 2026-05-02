@@ -3,6 +3,8 @@ dist/
 .cache/
 .next/
 .superpowers/
+.serena/
+tsconfig.tsbuildinfo
 
 **/.DS_Store
 
