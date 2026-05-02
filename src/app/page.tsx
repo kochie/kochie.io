@@ -11,13 +11,16 @@ import { AVAILABILITY } from "@/lib/availability";
 import { getWeather } from "@/lib/weather";
 import { fetchBlogItems } from "@/lib/blog-feed";
 import { getNextFixture } from "@/lib/squiggle";
+import { fetchLatestCommit } from "@/lib/github";
+import { NOW } from "@/lib/now";
 
 export default async function Home() {
   const asterism = getStudioAsterism();
-  const [weather, blogItems, fixture] = await Promise.all([
+  const [weather, blogItems, fixture, latestCommit] = await Promise.all([
     getWeather(),
     fetchBlogItems(1),
     getNextFixture(),
+    fetchLatestCommit(),
   ]);
   const initial = {
     timestamp: new Date().toISOString(),
@@ -26,6 +29,8 @@ export default async function Home() {
     availability: AVAILABILITY,
     latestDispatch: blogItems[0] ?? null,
     fixture,
+    latestCommit,
+    now: NOW,
   };
 
   return (

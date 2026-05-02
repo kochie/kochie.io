@@ -4,6 +4,8 @@ import type { BlogItem } from "@/lib/blog-feed";
 import type { Weather } from "@/lib/weather";
 import type { Availability } from "@/lib/availability";
 import type { Fixture } from "@/lib/squiggle";
+import type { LatestCommit } from "@/lib/github";
+import type { NowState } from "@/lib/now";
 
 export type LiveStudioData = {
   timestamp: string;
@@ -12,6 +14,8 @@ export type LiveStudioData = {
   availability: Availability;
   latestDispatch: BlogItem | null;
   fixture: Fixture | null;
+  latestCommit: LatestCommit | null;
+  now: NowState;
 };
 
 const fetcher = (url: string) => fetch(url).then((r) => r.json() as Promise<LiveStudioData>);
