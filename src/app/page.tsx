@@ -8,7 +8,7 @@ import { getStudioAsterism } from "@/components/spectacles/SkyChart/asterism";
 import { LiveStudio } from "@/components/spectacles/LiveStudio/LiveStudio";
 import { SectionHead } from "@/components/chrome/SectionHead";
 import { AVAILABILITY } from "@/lib/availability";
-import { getWeather } from "@/lib/bom";
+import { getWeather } from "@/lib/weather";
 import { fetchBlogItems } from "@/lib/blog-feed";
 import { getNextFixture } from "@/lib/squiggle";
 

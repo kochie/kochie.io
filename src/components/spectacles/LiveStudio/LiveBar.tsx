@@ -8,7 +8,7 @@ export function LiveBar({ melbourne }: Props) {
         LIVE · STUDIO STATUS
       </span>
       <span className="text-sm tracking-wider">{melbourne} AEST · MELBOURNE</span>
-      <span className="text-(--color-text-soft) text-[11px] text-right">data: BOM · Squiggle · RSS</span>
+      <span className="text-(--color-text-soft) text-[11px] text-right">data: Open-Meteo · Squiggle · RSS</span>
     </div>
   );
 }

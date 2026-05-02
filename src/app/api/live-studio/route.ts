@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { AVAILABILITY } from "@/lib/availability";
-import { getWeather } from "@/lib/bom";
+import { getWeather } from "@/lib/weather";
 import { fetchBlogItems } from "@/lib/blog-feed";
 import { getNextFixture } from "@/lib/squiggle";
 

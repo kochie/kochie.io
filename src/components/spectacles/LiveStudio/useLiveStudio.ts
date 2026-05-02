@@ -1,7 +1,7 @@
 "use client";
 import useSWR from "swr";
 import type { BlogItem } from "@/lib/blog-feed";
-import type { Weather } from "@/lib/bom";
+import type { Weather } from "@/lib/weather";
 import type { Availability } from "@/lib/availability";
 import type { Fixture } from "@/lib/squiggle";
 

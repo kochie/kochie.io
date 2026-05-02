@@ -15,7 +15,7 @@ export function LiveStudio({ initial }: { initial: LiveStudioData }) {
       <LiveBar melbourne={data.melbourne} />
       <div className="grid grid-cols-2 md:grid-cols-4 border-t border-(--color-rule)">
         <LiveCell label="Local time" value={data.melbourne} meta="gmt+11" />
-        <LiveCell label="Weather (BOM)" value={tempCell} meta={data.weather.conditions} />
+        <LiveCell label="Weather" value={tempCell} meta={data.weather.conditions} />
         <LiveCell
           label="Studio status"
           value={data.availability.status === "available" ? "Available" : data.availability.status}
