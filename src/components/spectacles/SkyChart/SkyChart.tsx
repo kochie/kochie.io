@@ -27,11 +27,15 @@ function magnitudeRadius(mag: number): number {
   return 0.6;
 }
 
+/** Round to 3 decimals to keep server and client SSR output bit-identical
+ *  despite Math.sin/cos ULP-level differences between V8 platforms. */
+const round3 = (n: number) => Math.round(n * 1000) / 1000;
+
 function projectToChart(star: CatalogStar, lstHours: number) {
   const { altitude, azimuth } = equatorialToHorizontal(star.ra, star.dec, lstHours, MELBOURNE_LAT);
   if (altitude < -10) return null;
   const { x, y } = stereographicProject(altitude, azimuth);
-  return { cx: CENTER + x * RADIUS, cy: CENTER + y * RADIUS };
+  return { cx: round3(CENTER + x * RADIUS), cy: round3(CENTER + y * RADIUS) };
 }
 
 export function SkyChart({ asterism, initialDate }: Props) {
