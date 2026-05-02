@@ -1,0 +1,41 @@
+export type BlogItem = {
+  title: string;
+  url: string;
+  blurb: string;
+  category: string;
+  publishedAt: Date;
+};
+
+const BLOG_RSS_URL = "https://blog.kochie.io/rss.xml";
+
+export function parseBlogRss(xml: string): BlogItem[] {
+  const itemRegex = /<item>([\s\S]*?)<\/item>/g;
+  const pickTag = (block: string, tag: string) => {
+    const m = block.match(new RegExp(`<${tag}>([\\s\\S]*?)<\\/${tag}>`));
+    return m ? m[1].trim() : "";
+  };
+
+  const items: BlogItem[] = [];
+  for (const match of xml.matchAll(itemRegex)) {
+    const block = match[1];
+    items.push({
+      title: pickTag(block, "title"),
+      url: pickTag(block, "link"),
+      blurb: pickTag(block, "description"),
+      category: pickTag(block, "category"),
+      publishedAt: new Date(pickTag(block, "pubDate")),
+    });
+  }
+  return items.sort((a, b) => b.publishedAt.getTime() - a.publishedAt.getTime());
+}
+
+export async function fetchBlogItems(limit = 3): Promise<BlogItem[]> {
+  try {
+    const res = await fetch(BLOG_RSS_URL, { next: { revalidate: 900 } });
+    if (!res.ok) return [];
+    const xml = await res.text();
+    return parseBlogRss(xml).slice(0, limit);
+  } catch {
+    return [];
+  }
+}
