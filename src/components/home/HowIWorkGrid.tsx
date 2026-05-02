@@ -4,7 +4,7 @@ import { SectionHead } from "@/components/chrome/SectionHead";
 export function HowIWorkGrid() {
   return (
     <section
-      className="px-8 py-20"
+      className="px-4 md:px-8 py-20"
       style={{ background: "linear-gradient(180deg, var(--color-patina-soft) 0%, var(--color-bg-deep) 100%)" }}
     >
       <div className="max-w-(--container-ui) mx-auto">

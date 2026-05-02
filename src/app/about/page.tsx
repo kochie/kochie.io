@@ -3,7 +3,7 @@ export const metadata = { title: "About · Kochie Engineering / Studio" };
 export default function About() {
   return (
     <main>
-      <article className="max-w-(--container-prose) mx-auto px-8 py-20">
+      <article className="max-w-(--container-prose) mx-auto px-4 md:px-8 py-20">
         <h1 className="text-[2rem] font-semibold tracking-tight">About the studio</h1>
         <div className="prose prose-neutral max-w-none dark:prose-invert mt-6">
           <p>

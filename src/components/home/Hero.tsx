@@ -13,7 +13,7 @@ type Props = {
 export function Hero({ slotsOpen, quarter, aside }: Props) {
   return (
     <section className="relative pb-16">
-      <div className="max-w-(--container-ui) mx-auto px-8 pt-20 pb-12 grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-12 items-center relative z-10">
+      <div className="max-w-(--container-ui) mx-auto px-4 md:px-8 pt-20 pb-12 grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-12 items-center relative z-10">
         <div>
           <AvailabilityPill slotsOpen={slotsOpen} quarter={quarter} />
           <h1 className="text-[4.5rem] leading-[0.95] font-semibold -tracking-[0.025em] max-w-[12ch]">

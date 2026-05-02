@@ -3,7 +3,7 @@ import { PageKicker } from "./PageKicker";
 
 export function ProductLayout({ product, children }: { product: Product; children: React.ReactNode }) {
   return (
-    <article className="max-w-(--container-prose) mx-auto px-8 py-20">
+    <article className="max-w-(--container-prose) mx-auto px-4 md:px-8 py-20">
       <PageKicker>PRODUCT · {product.year}</PageKicker>
       <h1 className="text-[2rem] font-semibold tracking-tight leading-tight">{product.title}</h1>
       <p className="text-[1.25rem] text-(--color-patina) mt-2 mb-1">{product.tagline}</p>

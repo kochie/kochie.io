@@ -10,7 +10,7 @@ export default function WorkIndex() {
   const items = getAllWork();
   return (
     <main>
-      <section className="max-w-(--container-ui) mx-auto px-8 py-20">
+      <section className="max-w-(--container-ui) mx-auto px-4 md:px-8 py-20">
         <h1 className="text-[2rem] font-semibold tracking-tight">Available for engagements</h1>
         <p className="text-[1.1875rem] text-(--color-text-mute) max-w-[56ch] mt-4">
           A small number of engineering engagements per year — AI security, AWS internals, systems audits.
@@ -23,7 +23,7 @@ export default function WorkIndex() {
         </div>
       </section>
       <HowIWorkGrid />
-      <section className="max-w-(--container-ui) mx-auto px-8 py-20">
+      <section className="max-w-(--container-ui) mx-auto px-4 md:px-8 py-20">
         <SectionHead title="Case studies" sub={items.length === 0 ? "first one ships soon" : undefined} />
         {items.length === 0 ? (
           <div className="border border-(--color-rule) rounded-sm p-8 bg-(--color-bg-soft) text-(--color-text-mute) max-w-[60ch] italic">

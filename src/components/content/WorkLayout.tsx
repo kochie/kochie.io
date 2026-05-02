@@ -3,7 +3,7 @@ import { PageKicker } from "./PageKicker";
 
 export function WorkLayout({ item, children }: { item: WorkItem; children: React.ReactNode }) {
   return (
-    <article className="max-w-(--container-prose) mx-auto px-8 py-20">
+    <article className="max-w-(--container-prose) mx-auto px-4 md:px-8 py-20">
       <PageKicker>WORK · {item.year} · {item.duration}</PageKicker>
       <h1 className="text-[2rem] font-semibold tracking-tight leading-tight">{item.title}</h1>
       <p className="text-[1.1875rem] italic text-(--color-text-mute) mt-3 mb-5">{item.deck}</p>
