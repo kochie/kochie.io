@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
-import { MDXRemote } from "next-mdx-remote/rsc";
 import { getAllWork, getWorkBySlug } from "@/lib/content/work";
 import { WorkLayout } from "@/components/content/WorkLayout";
+import { MdxContent } from "@/components/content/MdxContent";
 
 export function generateStaticParams() {
   return getAllWork().map((w) => ({ slug: w.slug }));
@@ -14,7 +14,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
   return (
     <main>
       <WorkLayout item={item}>
-        <MDXRemote source={item.body} />
+        <MdxContent source={item.body} />
       </WorkLayout>
     </main>
   );

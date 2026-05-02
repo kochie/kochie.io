@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getAllWork } from "@/lib/content/work";
 import { WorkCard } from "@/components/cards/WorkCard";
 import { SectionHead } from "@/components/chrome/SectionHead";
@@ -11,7 +12,7 @@ export function SelectedWorkRow() {
         <div className="border border-[--color-rule] rounded-sm p-9 bg-[--color-bg-soft] text-[--color-text-mute] max-w-[60ch]">
           <p className="text-base leading-relaxed">
             <strong className="text-[--color-text] font-semibold">Available for engagements.</strong>{" "}
-            Case studies appear here as engagements complete. In the meantime, see <a href="/work" className="underline decoration-[--color-patina] underline-offset-2 hover:text-[--color-patina]">how I work</a> or <a href="https://cal.com/kochie" className="underline decoration-[--color-patina] underline-offset-2 hover:text-[--color-patina]">book a call</a>.
+            Case studies appear here as engagements complete. In the meantime, see <Link href="/work" className="underline decoration-[--color-patina] underline-offset-2 hover:text-[--color-patina]">how I work</Link> or <a href="https://cal.com/kochie" className="underline decoration-[--color-patina] underline-offset-2 hover:text-[--color-patina]">book a call</a>.
           </p>
         </div>
       ) : (

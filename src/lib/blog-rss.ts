@@ -16,8 +16,10 @@ export function parseBlogRss(xml: string): BlogItem[] {
   };
 
   const items: BlogItem[] = [];
-  for (const match of xml.matchAll(itemRegex)) {
-    const block = match[1];
+  let m: RegExpExecArray | null;
+  // eslint-disable-next-line no-cond-assign
+  while ((m = itemRegex.exec(xml)) !== null) {
+    const block = m[1];
     items.push({
       title: pickTag(block, "title"),
       url: pickTag(block, "link"),

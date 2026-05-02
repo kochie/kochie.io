@@ -26,7 +26,7 @@ export default function WorkIndex() {
         <SectionHead title="Case studies" sub={items.length === 0 ? "first one ships soon" : undefined} />
         {items.length === 0 ? (
           <div className="border border-[--color-rule] rounded-sm p-8 bg-[--color-bg-soft] text-[--color-text-mute] max-w-[60ch] italic">
-            No completed case studies yet. Check back, or reach out to discuss what's possible.
+            No completed case studies yet. Check back, or reach out to discuss what&apos;s possible.
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
