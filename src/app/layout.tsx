@@ -1,6 +1,3 @@
-import { config } from "@fortawesome/fontawesome-svg-core";
-import "@fortawesome/fontawesome-svg-core/styles.css";
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -9,8 +6,6 @@ import "./globals.css";
 import Fathom from "@/components/Fathom";
 
 import type { Metadata, Viewport } from "next";
-
-config.autoAddCss = false;
 
 export const viewport: Viewport = {
   themeColor: "#fff",
