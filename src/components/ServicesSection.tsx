@@ -1,81 +1,83 @@
 
-import { Code, Globe, Monitor, Cpu, PenTool, Cloud } from "lucide-react";
+import { Bot, Cloud, Code } from "lucide-react";
 import StarsBackground from "./StarsBackground";
 
 type Service = {
   id: number;
   title: string;
   description: string;
+  length: string;
   icon: React.ReactNode;
 };
 
 const services: Service[] = [
   {
     id: 1,
-    title: "Web Development",
-    description: "Custom web applications built with modern frameworks and technologies",
-    icon: <Code className="text-accent" size={36} />
+    title: "AI Build Sprint",
+    description:
+      "Get an AI agent, workflow or search over your own documents into production, with access controls and security done properly.",
+    length: "Usually 2 to 4 weeks",
+    icon: <Bot className="text-accent" size={36} />,
   },
   {
     id: 2,
-    title: "Responsive Design",
-    description: "Beautiful interfaces that work flawlessly on all devices and screen sizes",
-    icon: <Monitor className="text-accent" size={36} />
+    title: "AWS Architecture Review",
+    description:
+      "A senior review of your AWS setup covering security, cost and reliability, with a written report and the fixes made.",
+    length: "Usually 1 to 2 weeks",
+    icon: <Cloud className="text-accent" size={36} />,
   },
   {
     id: 3,
-    title: "Global Reach",
-    description: "Multilingual and international support for worldwide audiences",
-    icon: <Globe className="text-accent" size={36} />
+    title: "Web and App Builds",
+    description:
+      "Turn a spreadsheet or a manual process into a web app your team can use, from the first version through to handover.",
+    length: "Scoped per project",
+    icon: <Code className="text-accent" size={36} />,
   },
-  {
-    id: 4,
-    title: "Performance Optimization",
-    description: "Lightning-fast websites optimized for speed and user experience",
-    icon: <Cpu className="text-accent" size={36} />
-  },
-  {
-    id: 5,
-    title: "UX/UI Design",
-    description: "Intuitive user experiences with beautiful and functional interfaces",
-    icon: <PenTool className="text-accent" size={36} />
-  },
-  {
-    id: 6,
-    title: "Cloud Infrastructure",
-    description: "Scalable and secure cloud hosting solutions for your applications",
-    icon: <Cloud className="text-accent" size={36} />
-  }
 ];
 
 const ServicesSection = () => {
   return (
     <section id="services" className="py-24 bg-space-dark relative">
       <StarsBackground numberOfStars={50} />
-      
+
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="section-heading">Building a website doesn&apos;t have to be a headache</h2>
+        <h2 className="section-heading">What I can help with</h2>
         <p className="section-subheading">
-          Our streamlined process makes web development simple, transparent, and stress-free
+          Fixed scope and a fixed price, agreed before any work starts
         </p>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
           {services.map((service) => (
-            <div key={service.id} className="bg-space-darker/60 backdrop-blur-sm p-6 rounded-lg border border-gray-800 card-hover">
+            <div
+              key={service.id}
+              className="bg-space-darker/60 backdrop-blur-sm p-6 rounded-lg border border-gray-800 card-hover flex flex-col"
+            >
               <div className="mb-4">{service.icon}</div>
-              <h3 className="text-xl font-bold text-white mb-2">{service.title}</h3>
-              <p className="text-gray-400">{service.description}</p>
+              <h3 className="text-xl font-bold text-white mb-2">
+                {service.title}
+              </h3>
+              <p className="text-gray-400 flex-1">{service.description}</p>
+              <p className="text-sm text-blue-300 mt-4">{service.length}</p>
             </div>
           ))}
         </div>
-        
+
         <div className="bg-space-purple/10 border border-purple-900 rounded-xl p-8 mt-16 backdrop-blur-sm">
           <div className="flex flex-col md:flex-row items-center justify-between">
             <div className="mb-6 md:mb-0 md:mr-8">
-              <h3 className="text-2xl font-bold text-white mb-2">Ready to launch your next project?</h3>
-              <p className="text-gray-300">Let&apos;s work together to create something amazing.</p>
+              <h3 className="text-2xl font-bold text-white mb-2">
+                Got a project in mind?
+              </h3>
+              <p className="text-gray-300">
+                Tell me what you&apos;re trying to get done and I&apos;ll come
+                back with a scope and a price.
+              </p>
             </div>
-            <a href="#contact" className="btn-primary whitespace-nowrap">Get Started</a>
+            <a href="#contact" className="btn-primary whitespace-nowrap">
+              Get in Touch
+            </a>
           </div>
         </div>
       </div>

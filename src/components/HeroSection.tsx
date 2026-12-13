@@ -24,20 +24,21 @@ const HeroSection = () => {
       <div className="container mx-auto px-4 pt-16 sm:px-6 lg:px-8 text-center relative z-10">
         <div className="animate-fade-in">
           <h1 className="text-4xl md:text-6xl font-bold mb-4 max-w-5xl mx-auto">
-            <span className="gradient-text">Web Development, </span>
-            <span className="text-white">Made Simple.</span>
+            <span className="gradient-text">AI and cloud engineering, </span>
+            <span className="text-white">built properly.</span>
           </h1>
           
           <p className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto mb-8">
-            Crafting stellar websites and web applications that take your business to new heights.
+            I&apos;m Rob, an ex-AWS cloud architect and founding engineer who builds
+            production AI systems. I take on a small number of fixed-scope projects.
           </p>
           
           <div className="flex flex-col sm:flex-row justify-center gap-4 mb-16">
-            <a href="#projects" className="btn-primary">
-              See Our Work
+            <a href="#services" className="btn-primary">
+              What I Do
             </a>
             <a href="#contact" className="btn-secondary">
-              Get In Touch
+              Book a Call
             </a>
           </div>
         </div>
