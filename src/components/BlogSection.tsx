@@ -55,9 +55,27 @@ const BlogSection = () => {
 
   if (error) {
     console.error(error);
-    return <div>{JSON.stringify(error)}</div>;
+    return null;
   }
-  if (!data) return <div></div>;
+  if (!data) return null;
+
+  const posts = data.items
+    .filter((article) =>
+      article.tags.find((tag) =>
+        ["frontend", "software", "webdev", "ai", "cloud", "aws"].find(
+          (key) => key === tag
+        )
+      )
+    )
+    .sort(
+      (article1, article2) =>
+        new Date(article2.date_modified).getTime() -
+        new Date(article1.date_modified).getTime()
+    )
+    .slice(0, 3);
+
+  // Hide the section rather than show an empty grid
+  if (posts.length === 0) return null;
 
   return (
     <section id="blog" className="py-24 bg-space-dark relative">
@@ -66,26 +84,11 @@ const BlogSection = () => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="section-heading">From the blog</h2>
         <p className="section-subheading">
-          Insights, tips, and updates from our team of web development experts
+          Notes on software, cloud and AI from my blog
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
-          {data.items
-            .sort((article1, article2) => {
-              const date1 = new Date(article1.date_modified);
-              const date2 = new Date(article2.date_modified);
-
-              if (date1 > date2) return -1;
-              else if (date1 == date2) return 0;
-              return 1;
-            })
-            .filter((article) =>
-              article.tags.find((tag) =>
-                ["frontend", "software", "webdev"].find((key) => key === tag)
-              )
-            )
-            .slice(0, 3)
-            .map((post) => (
+          {posts.map((post) => (
               <Link
                 key={post.id}
                 href={post.url}

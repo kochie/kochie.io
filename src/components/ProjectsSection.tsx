@@ -58,7 +58,7 @@ const projects: Project[] = [
     image: ContactTracing,
     url: "https://ct.vercel.app",
     description:
-      "Technical demo for contract tracing at large scale based on real world data and AWS infrastructure.",
+      "Technical demo for contact tracing at large scale based on real world data and AWS infrastructure.",
     tags: ["web", "typescript", "react", "nextjs", "aws"],
   },
   {
@@ -66,7 +66,7 @@ const projects: Project[] = [
     image: ThreeBody,
     url: "https://3body.vercel.app",
     description:
-      "A n-Body simulator running in 3D on the web browser using webgl and ThreeJS.",
+      "An n-body simulator running in 3D on the web browser using webgl and ThreeJS.",
     tags: ["web", "typescript", "react", "nextjs", "threejs"],
   },
 ];
@@ -77,10 +77,10 @@ const ProjectsSection = () => {
       <StarsBackground numberOfStars={50} />
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="section-heading">Check out some of our work</h2>
+        <h2 className="section-heading">Things I&apos;ve built</h2>
         <p className="section-subheading">
-          We&apos;ve helped businesses of all sizes launch successful web
-          projects that deliver results
+          Products and experiments I&apos;ve designed, built and shipped
+          myself
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
@@ -138,7 +138,7 @@ const ProjectsSection = () => {
 
         <div className="text-center mt-12">
           <a href="#contact" className="btn-primary inline-flex items-center">
-            <span>Start Your Project</span>
+            <span>Start a Project</span>
             <Monitor size={18} className="ml-2" />
           </a>
         </div>

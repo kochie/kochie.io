@@ -20,7 +20,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: "koch.ie | Kochie Engineering",
-  description: "Kochie Engineering - Software Engineer",
+  description: "AI and cloud engineering by Robert Koch in Melbourne: fixed-scope AI builds, AWS reviews and web apps.",
   icons: {
     icon: "/favicon.ico",
     shortcut: "/favicon.ico",
@@ -33,13 +33,13 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "koch.ie | Kochie Engineering",
-    description: "Kochie Engineering - Software Engineer",
+    description: "AI and cloud engineering by Robert Koch in Melbourne: fixed-scope AI builds, AWS reviews and web apps.",
     images: "/opengraph-image.png",
     creator: "@kochie",
   },
   openGraph: {
     title: "koch.ie | Kochie Engineering",
-    description: "Kochie Engineering - Software Engineer",
+    description: "AI and cloud engineering by Robert Koch in Melbourne: fixed-scope AI builds, AWS reviews and web apps.",
     url: "https://kochie.io",
     siteName: "koch.ie",
     images: "/opengraph-image.png",

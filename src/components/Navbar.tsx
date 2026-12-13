@@ -37,7 +37,7 @@ const Navbar = () => {
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center">
             <Link href="/" className="flex items-center">
-              <Image src={Logo} alt="Logo" className="h-10 mr-2" />
+              <Image src={Logo} alt="Kochie Engineering logo" className="h-10 mr-2" />
             </Link>
           </div>
 
@@ -50,31 +50,31 @@ const Navbar = () => {
                 Home
               </Link>
               <Link
-                href="#projects"
-                className="text-white hover:text-accent transition-colors"
-              >
-                Projects
-              </Link>
-              <Link
                 href="#services"
                 className="text-white hover:text-accent transition-colors"
               >
                 Services
               </Link>
               <Link
-                href="#global"
+                href="#about"
                 className="text-white hover:text-accent transition-colors"
               >
-                Global
+                About
               </Link>
               <Link
-                href="#blog"
+                href="#projects"
+                className="text-white hover:text-accent transition-colors"
+              >
+                Projects
+              </Link>
+              <Link
+                href="https://blog.kochie.io"
                 className="text-white hover:text-accent transition-colors"
               >
                 Blog
               </Link>
               <Link href="#contact" className="btn-primary text-sm py-2 px-4 ml-2">
-                Contact Us
+                Contact
               </Link>
             </div>
           </div>
@@ -101,25 +101,25 @@ const Navbar = () => {
               Home
             </Link>
             <Link
-              href="#projects"
-              className="block px-3 py-2 text-white hover:text-accent transition-colors"
-            >
-              Projects
-            </Link>
-            <Link
               href="#services"
               className="block px-3 py-2 text-white hover:text-accent transition-colors"
             >
               Services
             </Link>
             <Link
-              href="#global"
+              href="#about"
               className="block px-3 py-2 text-white hover:text-accent transition-colors"
             >
-              Global
+              About
             </Link>
             <Link
-              href="#blog"
+              href="#projects"
+              className="block px-3 py-2 text-white hover:text-accent transition-colors"
+            >
+              Projects
+            </Link>
+            <Link
+              href="https://blog.kochie.io"
               className="block px-3 py-2 text-white hover:text-accent transition-colors"
             >
               Blog
@@ -128,7 +128,7 @@ const Navbar = () => {
               href="#contact"
               className="block px-3 py-2 text-accent font-bold"
             >
-              Contact Us
+              Contact
             </Link>
           </div>
         </div>

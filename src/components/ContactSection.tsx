@@ -7,15 +7,11 @@ import { Textarea } from "@/components/ui/textarea";
 import StarsBackground from "./StarsBackground";
 import { useActionState, useEffect } from "react";
 import { getCalApi } from "@calcom/embed-react";
-import { sendMessage } from "@/actions/sendMessage";
+import { sendMessage, type ContactState } from "@/actions/sendMessage";
 import { useToast } from "@/hooks/use-toast";
 import {trackEvent} from "fathom-client"
 
-const initialState = {
-  name: "",
-  email: "",
-  message: "",
-};
+const initialState: ContactState = {};
 
 const ContactSection = () => {
   const [state, formAction, pending] = useActionState(
@@ -32,7 +28,6 @@ const ContactSection = () => {
   }, []);
 
   useEffect(() => {
-    console.log("State changed:", state);
     if (state.status === "success") {
       showToast({
         title: "Message Sent",
@@ -55,7 +50,7 @@ const ContactSection = () => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-2xl">
         <h2 className="section-heading text-center">Get in Touch</h2>
         <p className="section-subheading text-center mb-12">
-          Ready to start your project? Reach out to us.
+          Tell me what you&apos;re trying to get done and I&apos;ll come back with a scope and a price, or book a 15 minute call.
         </p>
 
         <div className="bg-space-dark bg-opacity-60 backdrop-blur-sm p-8 rounded-lg border border-gray-800">
@@ -77,11 +72,22 @@ const ContactSection = () => {
               />
             </div>
 
+            {/* Honeypot: hidden from people, filled in by bots */}
+            <input
+              type="text"
+              name="company_website"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="hidden"
+            />
+
             <Textarea
-              placeholder="Tell us about your project..."
+              placeholder="What are you trying to build or fix?"
               rows={4}
               className="bg-space-darker border-gray-700 text-white"
               required
+              maxLength={5000}
               name="message"
             />
 
